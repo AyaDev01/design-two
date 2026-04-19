@@ -1,0 +1,2554 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>- إدارة الموارد البشرية -</title>
+    <style>
+      :root {
+        --primary: #2c3e50;
+        --secondary: #3498db;
+        --success: #27ae60;
+        --bg: #f0f2f5;
+        --text: #2d3436;
+        --white: #ffffff;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg);
+        margin: 0;
+        padding: 0;
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      .home-screen {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #1e375a 0%, #3498db 100%);
+        color: white;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .welcome-box h1 {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+      }
+
+      .lecture-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        width: 100%;
+        max-width: 500px;
+      }
+
+      .lec-card {
+        background: var(--white);
+        color: var(--text);
+        padding: 30px 20px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .lec-card h2 {
+        color: var(--secondary);
+        margin: 0 0 10px 0;
+        font-size: 1.4rem;
+      }
+      .lec-card p {
+        font-size: 0.95rem;
+        color: #636e72;
+        margin-bottom: 15px;
+      }
+
+      .page-content {
+        display: none;
+        background-color: var(--bg);
+      }
+
+      .container {
+        max-width: 100%;
+        margin: 0;
+        background: var(--white);
+        padding: 20px;
+        min-height: 100vh;
+      }
+
+      .top-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--white);
+        padding: 15px 10px;
+        border-bottom: 2px solid #f1f1f1;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .top-nav h2 {
+        font-size: 1.1rem;
+        margin: 0;
+        color: var(--primary);
+      }
+
+      .back-btn {
+        background: #ff7675;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        font-weight: bold;
+      }
+
+      .info-card {
+        background: #fff;
+        border-right: 5px solid var(--secondary);
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .info-card h3 {
+        color: var(--secondary);
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+      }
+      .info-card ul {
+        padding-right: 20px;
+      }
+      .info-card li {
+        margin-bottom: 12px;
+        font-size: 0.95rem;
+      }
+
+      .exam-header {
+        background: var(--primary);
+        color: white;
+        padding: 15px;
+        border-radius: 12px;
+        margin: 40px 0 20px;
+        text-align: center;
+        font-size: 1.2rem;
+      }
+
+      .section-tag {
+        background: #e1e8f0;
+        color: var(--primary);
+        padding: 10px;
+        border-radius: 8px;
+        margin: 25px 0 15px;
+        font-weight: bold;
+        border-right: 4px solid var(--primary);
+        font-size: 1rem;
+      }
+
+      .q-block {
+        background: #fdfdfd;
+        border: 1px solid #eee;
+        padding: 18px;
+        margin-bottom: 15px;
+        border-radius: 15px;
+      }
+
+      .q-text {
+        font-weight: bold;
+        color: #2d3436;
+        font-size: 1rem;
+        margin-bottom: 15px;
+        display: block;
+        line-height: 1.5;
+      }
+
+      .options label {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        margin: 8px 0;
+        cursor: pointer;
+        font-size: 0.95rem;
+        background: white;
+      }
+
+      .options input[type="radio"] {
+        margin-left: 10px;
+        width: 18px;
+        height: 18px;
+      }
+
+      .correct-bg {
+        background: #d4edda !important;
+        color: #155724;
+        border-color: #c3e6cb !important;
+      }
+      .wrong-bg {
+        background: #f8d7da !important;
+        color: #721c24;
+        border-color: #f5c6cb !important;
+      }
+
+      .model-answer {
+        display: none;
+        background: #e3f2fd;
+        padding: 15px;
+        border-radius: 10px;
+        margin-top: 15px;
+        border-right: 5px solid var(--secondary);
+        font-size: 0.9rem;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 20px;
+        background: var(--success);
+        color: white;
+        border: none;
+        border-radius: 15px;
+        font-size: 1.3rem;
+        font-weight: bold;
+        margin: 30px 0;
+      }
+
+      .result-display {
+        display: none;
+        text-align: center;
+        padding: 30px;
+        border-radius: 15px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 50px;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 100px;
+        padding: 12px;
+        border-radius: 10px;
+        border: 2px solid #e2e8f0;
+        box-sizing: border-box;
+      }
+
+      @media (min-width: 768px) {
+        .lecture-grid {
+          grid-template-columns: 1fr 1fr;
+          max-width: 900px;
+        }
+        .container {
+          margin: 20px auto;
+          max-width: 800px;
+          border-radius: 25px;
+          min-height: auto;
+          padding: 40px;
+        }
+        .top-nav h2 {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="home-screen" class="home-screen">
+      <div class="welcome-box">
+        <h1>🎓 إدارة الموارد البشرية</h1>
+        <p>منصة الشرح والامتحانات التفاعلية</p>
+      </div>
+      <div class="lecture-grid">
+        <div class="lec-card" onclick="showLec(1)">
+          <h2>المحاضرة الأولى</h2>
+          <p>النشأة، التطور، والوظائف</p>
+          <div class="btn-start">ابدأ الدراسة</div>
+        </div>
+        <div class="lec-card" onclick="showLec(2)">
+          <h2>المحاضرة الثانية</h2>
+          <p>الاستراتيجية والعولمة</p>
+          <div class="btn-start">ابدأ الدراسة</div>
+        </div>
+        <div class="lec-card" onclick="showLec(3)">
+          <h2>المحاضرة الثالثة</h2>
+          <p>التحليل والتوصيف الوظيفي</p>
+          <div class="btn-start">ابدأ الدراسة</div>
+        </div>
+        <div class="lec-card" onclick="showLec(4)">
+          <h2>المحاضرة الرابعة</h2>
+          <p>تخطيط الموارد البشرية</p>
+          <div class="btn-start">ابدأ الدراسة</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="lec1-page" class="page-content">
+      <div class="container">
+        <div class="top-nav">
+          <h2>المحاضرة 1: المفاهيم والنشأة</h2>
+          <button class="back-btn" onclick="backToHome()">🏠 خروج</button>
+        </div>
+        <div class="study-section">
+          <div class="info-card">
+            <h3>📖 أولاً: التطور التاريخي لإدارة الموارد البشرية</h3>
+            <p>
+              ظهر الاحتياج لعلم وممارسات مستقلة لإدارة الموارد البشرية عندما
+              بدأت علاقات العمل بين أصحاب الأعمال والعاملين في التعقيد، وقد مر
+              هذا التطور بعدة مراحل:
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3
+              style="
+                color: #3498db;
+                border-right: 4px solid #3498db;
+                padding-right: 10px;
+              "
+            >
+              🏭 الثورة الصناعية (القرن 18)
+            </h3>
+            <p>
+              تميزت بظهور الآلات والمصانع الكبيرة، مما أدى أحياناً للاستغناء عن
+              العمال وبروز دور العمالة المتخصصة. وعانت هذه المرحلة من سوء ظروف
+              العمل (ساعات طويلة، ضوضاء، أتربة)، وظهرت فئة من الملاحظين أو
+              المشرفين الذين أساؤوا معاملة العاملين، مما أدى لفرض رقابة روتينية
+              صارمة أضجرت العمال.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3
+              style="
+                color: #3498db;
+                border-right: 4px solid #3498db;
+                padding-right: 10px;
+              "
+            >
+              ✊ ظهور الحركات العمالية
+            </h3>
+            <p>
+              نتيجة عيوب الثورة الصناعية، اتحد العمال لمواجهة أصحاب الأعمال في
+              شكل انتفاضات وإضرابات، مما أدى لتكوين اتحادات ونقابات عمالية تطالب
+              بحقوقهم وتتفاوض بشأن الأجور وساعات العمل.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3
+              style="
+                color: #3498db;
+                border-right: 4px solid #3498db;
+                padding-right: 10px;
+              "
+            >
+              🔬 الإدارة العلمية (فريدريك تايلور)
+            </h3>
+            <p>
+              سعى "فريدريك تايلور" (الملقب بأبو الإدارة العلمية) لإعادة تنظيم
+              العلاقة بين الإدارة والعمال على أسس علمية بدلاً من التخمين أو
+              التقاليد. وركز هذا الأسلوب على ثلاثة عناصر:
+            </p>
+            <ul
+              style="
+                background: #f8f9fa;
+                padding: 15px 30px;
+                border-radius: 8px;
+              "
+            >
+              <li>
+                <b>إحلال الأسلوب العلمي:</b> دراسة الوقت والحركة محل الاجتهاد
+                الشخصي لتحديد أفضل طريقة للأداء
+              </li>
+              <li>
+                <b>الاختيار والتدريب العلمي:</b> مطابقة العامل مع الوظيفة التي
+                تناسب قدراته الجسدية والعقلية ثم تدريبه
+              </li>
+              <li>
+                <b>تقسيم العمل والمسؤولية:</b> الإدارة تتولى "التخطيط والتحليل"
+                والعمال يتفرغون لـ "التنفيذ"
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3
+              style="
+                color: #3498db;
+                border-right: 4px solid #3498db;
+                padding-right: 10px;
+              "
+            >
+              🧠 ظهور علم النفس الصناعي
+            </h3>
+            <p>
+              جاء اهتمام علماء النفس بعد حركة الإدارة العلمية بدراسة مظاهر مثل
+              الإجهاد وإصابات العمل، وتحليل الأعمال لمعرفة المتطلبات الذهنية
+              والجسمانية للقيام بها، مما أدى لنجاح الشركات في تحسين إنتاجيتها.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3
+              style="
+                color: #3498db;
+                border-right: 4px solid #3498db;
+                padding-right: 10px;
+              "
+            >
+              ❤️ حركة العلاقات الإنسانية (تجارب هاوثورن)
+            </h3>
+            <p>
+              أظهرت تجارب مصانع "هاوثورن" (بإشراف ألتون مايو) أن إنتاجية
+              العاملين لا تتأثر فقط بتحسين ظروف العمل المادية (مثل الإضاءة)، بل
+              تتأثر بشكل أساسي بالاهتمام بالعاملين ونمط الإشراف عليهم والعوامل
+              الاجتماعية والنفسية.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3
+              style="
+                color: #3498db;
+                border-right: 4px solid #3498db;
+                padding-right: 10px;
+              "
+            >
+              📋 بدء ممارسات إدارة الأفراد
+            </h3>
+            <p>
+              كانت منظمات الجيش والخدمة المدنية من أوائل الجهات التي أخذت
+              بمفاهيم الإدارة العلمية، وشملت ممارساتها وضع شروط للتعيين، استخدام
+              الاختبارات النفسية، الاهتمام بأنظمة الأجور، ومنع الفصل التعسفي.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3
+              style="
+                color: #3498db;
+                border-right: 4px solid #3498db;
+                padding-right: 10px;
+              "
+            >
+              👨‍💼 ظهور المتخصصين
+            </h3>
+            <p>
+              قامت الشركات الكبرى والجيش بتوظيف متخصصين في أنشطة محددة (التوظيف،
+              التدريب، الأجور، الأمن الصناعي، والرعاية الطبية) بدلاً من
+              الممارسات العامة.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3
+              style="
+                color: #3498db;
+                border-right: 4px solid #3498db;
+                padding-right: 10px;
+              "
+            >
+              🌟 حركة العلوم السلوكية (النصف الثاني من القرن 20)
+            </h3>
+            <p>
+              طورت ممارسات الأفراد لتتواكب مع تطور العلوم السلوكية، مثل مفاهيم
+              الإثراء الوظيفي وتخطيط المسار الوظيفي والتطوير الوظيفي.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3
+              style="
+                color: #3498db;
+                border-right: 4px solid #3498db;
+                padding-right: 10px;
+              "
+            >
+              ⚖️ تدخل الدولة بالقوانين
+            </h3>
+            <p>
+              سعت الدول في أواخر القرن العشرين لإصدار تشريعات تقنن العلاقة بين
+              أصحاب العمل والعاملين، ركزت على الحد الأدنى للأجور، التأمينات
+              الاجتماعية، المعاشات، وضمان صحة وسلامة العاملين.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3
+              style="
+                color: #3498db;
+                border-right: 4px solid #3498db;
+                padding-right: 10px;
+              "
+            >
+              🎓 الشهادات المهنية
+            </h3>
+            <p>
+              بدأت منظمات عالمية بتقديم شهادات مهنية متخصصة تتطلب اجتياز
+              امتحانات تشمل فلسفة الموارد البشرية، التوظيف، التدريب، تقييم
+              الأداء، والمزايا والحوافز.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>📚 ثانياً: تعريف إدارة الموارد البشرية الحديثة</h3>
+            <p>
+              تُعرف بأنها
+              <b
+                >عملية استقطاب وتدريب وتطوير الأفراد والإبقاء عليهم لتحقيق أهداف
+                المؤسسة والموظف معاً</b
+              >. كما تُعرف بأنها
+              <b
+                >علم إداري متكامل يختص بإدارة وتنمية الكوادر البشرية عبر التخطيط
+                الفعال للموارد البشرية وتطويرها لتحقيق أهداف استراتيجية عليا</b
+              >.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>⭐ ثالثاً: أهمية إدارة الموارد البشرية</h3>
+            <p>
+              تكتسب هذه الإدارة أهمية محورية في المنظمات الحديثة نتيجة لعدة
+              عوامل:
+            </p>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #f0f7ff; border-right: 5px solid #27ae60"
+          >
+            <h4>💎 الموارد البشرية كأصول</h4>
+            <p>
+              تُعد الموارد البشرية أهم الأصول الإنتاجية، مما يضع مسؤولية إدارتها
+              بفعالية لضمان تحقيق الأهداف الاستراتيجية.
+            </p>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #f0f7ff; border-right: 5px solid #27ae60"
+          >
+            <h4>📈 زيادة أعداد الموظفين</h4>
+            <p>
+              التوسع في حجم المنظمات أدى لزيادة القوى العاملة، مما فرض ضرورة
+              وجود إدارة متخصصة تُعنى بتنظيم شؤونهم وحل مشكلاتهم.
+            </p>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #f0f7ff; border-right: 5px solid #27ae60"
+          >
+            <h4>🧠 وعي الموظفين</h4>
+            <p>
+              أدى ارتفاع وعي الموظفين بحقوقهم وتطلعاتهم إلى زيادة الحاجة لإدارة
+              متخصصة تعمل كحلقة وصل أساسية بين المنظمة والموظفين وتحقق أهداف
+              الطرفين معاً.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>🎯 رابعاً: الوظائف الرئيسية لإدارة الموارد البشرية</h3>
+            <p>تتكون الأنشطة والمهام الأساسية من ثماني وظائف أساسية:</p>
+            <ul
+              style="
+                background: #f8f9fa;
+                padding: 15px 30px;
+                border-radius: 8px;
+              "
+            >
+              <li>تحليل وتصميم العمل</li>
+              <li>تخطيط الموارد البشرية</li>
+              <li>الاختيار والتعيين</li>
+              <li>تصميم هيكل الأجور والرواتب</li>
+              <li>تصميم أنظمة الحوافز والمزايا</li>
+              <li>تقييم الأداء</li>
+              <li>التدريب والتطوير</li>
+              <li>تخطيط المسار الوظيفي</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>🏢 خامساً: الهيكل التنظيمي لإدارة الموارد البشرية</h3>
+            <p>
+              تُدمج الوظائف والأنشطة المتشابهة في وحدات إدارية متخصصة ضمن الهيكل
+              العام للمنظمة. لا يوجد هيكل تنظيمي واحد ومثالي، بل يختلف شكل
+              الهيكل بناءً على:
+            </p>
+            <ul
+              style="
+                background: #f8f9fa;
+                padding: 15px 30px;
+                border-radius: 8px;
+              "
+            >
+              <li>حجم المنظمة</li>
+              <li>طبيعة أعمالها واستراتيجياتها</li>
+              <li>رؤية الإدارة العليا لأهمية هذه الإدارة</li>
+              <li>مدى انتشار نشاط المنظمة جغرافياً</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>⚡ سادساً: السلطات والمسؤوليات</h3>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #fff3e0; border-right: 5px solid #ff9800"
+          >
+            <h4>🔑 مفهوم السلطة (Authority)</h4>
+            <p>
+              هي الحق في إصدار القرارات وتوجيه الآخرين للقيام بمهام معينة،
+              وتُصنف إلى ثلاثة أنواع:
+            </p>
+
+            <div
+              style="
+                margin: 15px 0;
+                padding: 12px;
+                background: white;
+                border-radius: 8px;
+                border-right: 3px solid #ff9800;
+              "
+            >
+              <b>السلطة التنفيذية (Line Authority)</b>
+              <p style="margin: 8px 0 0 0">
+                حق المدير في توجيه مرؤوسيه المباشرين وإعطائهم الأوامر، ويمارسها
+                مدير الموارد البشرية على فريقه فقط.
+              </p>
+            </div>
+
+            <div
+              style="
+                margin: 15px 0;
+                padding: 12px;
+                background: white;
+                border-radius: 8px;
+                border-right: 3px solid #ff9800;
+              "
+            >
+              <b>السلطة الاستشارية (Staff Authority)</b>
+              <p style="margin: 8px 0 0 0">
+                حق تقديم النصح والمشورة والدعم للإدارات الأخرى (كالإنتاج
+                والمالية) بناءً على الخبرة، وهي سلطة غير ملزمة لتلك الإدارات.
+              </p>
+            </div>
+
+            <div
+              style="
+                margin: 15px 0;
+                padding: 12px;
+                background: white;
+                border-radius: 8px;
+                border-right: 3px solid #ff9800;
+              "
+            >
+              <b>السلطة الوظيفية (Functional Authority)</b>
+              <p style="margin: 8px 0 0 0">
+                حق إصدار تعليمات ملزمة للإدارات الأخرى في مجالات التخصص (مثل
+                التعيين أو التدريب أو تحديد الأجور) دون الرجوع للمدراء
+                التنفيذيين.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #f3e5f5; border-right: 5px solid #9c27b0"
+          >
+            <h4>📌 مفهوم المسؤولية (Responsibility)</h4>
+            <p>
+              هي الالتزام الأخلاقي والوظيفي الملقى على عاتق الفرد للقيام بواجبات
+              مسندة إليه من سلطة أعلى بكفاءة وفعالية.
+            </p>
+
+            <div
+              style="
+                margin: 15px 0;
+                padding: 15px;
+                background: #fce4ec;
+                border-radius: 8px;
+                border-right: 3px solid #9c27b0;
+              "
+            >
+              <b style="color: #880e4f">⭐ القاعدة الذهبية:</b>
+              <p style="margin: 10px 0 0 0; color: #880e4f; font-size: 1.05rem">
+                <b>"يمكن تفويض السلطات، ولكن لا يمكن تفويض المسؤوليات"</b>
+              </p>
+              <p style="margin: 8px 0 0 0; font-size: 0.9rem">
+                الشخص يبقى مسؤولاً حتى لو فوّض أحد ما بمهمة معينة.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="exam-header">📝 امتحان المحاضرة الأولى</div>
+        <div id="m1-mcq"></div>
+        <div id="m1-tf"></div>
+        <div id="m1-essay"></div>
+        <button class="submit-btn" onclick="checkExam(1)">
+          تصحيح الامتحان
+        </button>
+        <div id="res1" class="result-display"></div>
+      </div>
+    </div>
+
+    <div id="lec2-page" class="page-content">
+      <div class="container">
+        <div class="top-nav">
+          <h2>المحاضرة 2: HR الاستراتيجي</h2>
+          <button class="back-btn" onclick="backToHome()">🏠 خروج</button>
+        </div>
+        <div class="study-section">
+          <div class="info-card">
+            <h3>أولاً: أهمية الموارد البشرية في العصر الحالي</h3>
+            <p>
+              تنبع أهمية إدارة الموارد البشرية من تعاملها المباشر مع العنصر
+              البشري، الذي يُعد أهم موارد المنشأة وأغلى عناصر التكلفة فيها.
+              وتُعتبر الموارد البشرية المحرك الأساسي لنجاح المنظمات وتحقيق
+              التنمية الاقتصادية الشاملة. وتتجلى هذه الأهمية في عدة نقاط محورية:
+            </p>
+            <ul>
+              <li>تُعد الموارد البشرية محور فاعلية كل نشاط داخل المنظمة.</li>
+              <li>
+                تساهم الكفاءة البشرية في تعويض ندرة الموارد المادية الأخرى.
+              </li>
+              <li>
+                تعمل هذه الإدارة على تطوير مهارات الأفراد ووضع الخطط التدريبية
+                المناسبة لهم.
+              </li>
+              <li>
+                تتولى دراسة مشاكل الأفراد ومعالجتها، واختيار الأشخاص المناسبين
+                لشغل الوظائف.
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>ثانياً: أهداف إدارة الموارد البشرية</h3>
+            <p>
+              تنقسم أهداف الإدارة إلى أربعة مجالات رئيسية تضمن التوازن بين مصلحة
+              المجتمع والمنظمة والفرد:
+            </p>
+            <ul>
+              <li>
+                <b>الهدف الاجتماعي:</b> يتمثل في تحقيق المسئولية الاجتماعية
+                والأخلاقية تجاه تحديات المجتمع والأفراد، مع الالتزام الكامل
+                بالتشريعات والقوانين المنظمة للعلاقة بين الإدارة والمنظمات
+                العمالية.
+              </li>
+              <li>
+                <b>الهدف التنظيمي:</b> يهدف لتحقيق الفاعلية التنظيمية، حيث تُعد
+                إدارة الموارد البشرية وسيلة لمساعدة التنظيم في بلوغ غاياته عبر
+                التخطيط والاختيار والتدريب السليم.
+              </li>
+              <li>
+                <b>الهدف الوظيفي:</b> يركز على إشباع حاجات المنظمة من الكوادر
+                البشرية بالمستوى المطلوب دون زيادة أو نقص، ويشمل ذلك عمليات
+                التقييم والتعيين الدقيق.
+              </li>
+              <li>
+                <b>هدف الأفراد:</b> يهدف لمساعدة الموظفين في تحقيق أهدافهم
+                الشخصية لضمان الحفاظ عليهم وتحفيزهم، مما يؤدي لزيادة ولائهم
+                وانتمائهم وعطائهم عبر نظام المكافآت والحوافز.
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>ثالثاً: المهام والواجبات والتحديات الرئيسية</h3>
+            <p>
+              تؤمن الشركات الحديثة أن الوصول إلى التميز يتطلب الموازنة بين أهداف
+              الشركة وأهداف العاملين. وتشمل المهام والواجبات ما يلي:
+            </p>
+            <ul>
+              <li>
+                إعداد البنية التحتية للبناء التنظيمي لتحقيق الضبط الإداري.
+              </li>
+              <li>
+                استقطاب الكفاءات المميزة والمؤهلة للعمل وتقييم أدائها بانتظام.
+              </li>
+              <li>
+                العمل على رفع مستوى الإنتاجية عن طريق التدريب والتأهيل والتطوير
+                المستمر.
+              </li>
+              <li>
+                تخطيط المسار الوظيفي للموظفين وتقديم خدمات رعاية متكاملة ترفع
+                مستوى الرضا الوظيفي.
+              </li>
+              <li>
+                التنسيق في مجالات التخطيط لاحتياجات العمالة، وضمان عدم وجود
+                وظائف شاغرة، وتوفير بدائل لمواجهة أي ظروف.
+              </li>
+            </ul>
+            <p><b>أما التحديات التي يجب مواجهتها فتشمل:</b></p>
+            <ul>
+              <li>
+                مواكبة التطور الاقتصادي الذي يتطلب مهارات جديدة وطرقاً مبتكرة في
+                الاختيار والتعيين.
+              </li>
+              <li>
+                إعادة هيكلة الشركات وضمان الانضباط والرقابة والسيطرة على العمال.
+              </li>
+              <li>
+                الانتقال من التركيز على "التشغيل فقط" إلى الربط بين الموارد
+                البشرية ورؤية الشركة.
+              </li>
+              <li>
+                النظر إلى الموارد البشرية كـ استثمار طويل الأمد وليس مجرد تكلفة
+                مالية.
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>رابعاً: البيئة المتغيرة واتجاهات العولمة والتكنولوجيا</h3>
+            <ul>
+              <li>
+                <b>اتجاهات العولمة (Globalization):</b> وهي اندماج الاقتصادات
+                الوطنية في نظام عالمي واحد، مما أدى لزيادة المنافسة العالمية.
+                كما ظهرت الملكية العالمية والتوظيف الدولي، وبرز مفهوم
+                (Outsourcing) لنقل المهام إلى دول ذات تكاليف عمالة منخفضة.
+              </li>
+              <li>
+                <b>اتجاهات التكنولوجيا:</b> ساهمت في ظهور أنظمة تصنيع متقدمة مثل
+                "نظام الوقت المحدد" (Just-in-Time) الذي يسرع دورة الإنتاج. كما
+                سمحت بانتشار العمل عن بعد (Telecommuting).
+              </li>
+              <li>
+                <b>اتجاهات طبيعة العمل:</b> تزايد الطلب على وظائف التكنولوجيا
+                المتقدمة وقطاع الخدمات، وأصبح رأس المال البشري هو المحرك الأساسي
+                للقيمة.
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>خامساً: الإدارة الاستراتيجية للموارد البشرية (SHRM)</h3>
+            <p>
+              التخطيط الاستراتيجي هو عملية تحديد الأهداف بعيدة المدى ومواءمة
+              نقاط القوة والضعف الداخلية مع الفرص والتهديدات الخارجية لتحقيق
+              ميزة تنافسية. وهي عملية صياغة وتنفيذ سياسات وممارسات تُنتج كفاءات
+              وسلوكيات لدى الموظفين تخدم الاستراتيجية العامة للمنظمة.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>سادساً: قياس الأداء (Metrics) وبطاقة الأداء</h3>
+            <p>
+              يُعد القياس أداة حيوية لمدير الموارد البشرية لتحديد مدى المساهمة
+              في أهداف المنظمة، ويجب أن تكون المقاييس كمية وقابلة للقياس (مثل
+              تكلفة التوظيف). وتستخدم هذه المقاييس في "بطاقة أداء الموارد
+              البشرية" (HR Scorecard).
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>سابعاً: مهارات مدير الموارد البشرية الجديد</h3>
+            <p>
+              يتطلب الدور الاستراتيجي الجديد امتلاك مهارات المعرفة التخصصية،
+              المهارات الاستراتيجية، مهارات التكنولوجيا، الشهادة الاحترافية (مثل
+              PHR)، فهم القوانين والتشريعات، والأخلاق المهنية لضمان العدالة.
+            </p>
+          </div>
+        </div>
+        <div class="exam-header">📝 امتحان المحاضرة الثانية</div>
+        <div id="m2-mcq"></div>
+        <div id="m2-tf"></div>
+        <div id="m2-essay"></div>
+        <button class="submit-btn" onclick="checkExam(2)">
+          تصحيح الامتحان
+        </button>
+        <div id="res2" class="result-display"></div>
+      </div>
+    </div>
+
+    <div id="lec3-page" class="page-content">
+      <div class="container">
+        <div class="top-nav">
+          <h2>المحاضرة 3: التحليل والتوصيف الوظيفي</h2>
+          <button class="back-btn" onclick="backToHome()">🏠 خروج</button>
+        </div>
+
+        <div class="study-section">
+          <div class="info-card">
+            <h3>📖 1. الخرائط التنظيمية (Organizational Charts)</h3>
+            <p>
+              تُعد الخريطة التنظيمية وسيلة لتمثيل هيكل المنظمة، حيث توضح مسميات
+              الوظائف، وحدود السلطات والمسؤوليات، ونطاق الإشراف، وقنوات الاتصال
+              الرسمية.
+            </p>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #f0f7ff; border-right: 5px solid #27ae60"
+          >
+            <h4>✅ فوائد الخريطة التنظيمية</h4>
+            <ul style="padding-right: 15px">
+              <li>توضيح خطوط المسؤولية والتسلسل الإداري</li>
+              <li>تحديد المسؤول عن كل إدارة أو قسم</li>
+              <li>توضيح قنوات الاتصال الرسمية بين الأقسام</li>
+            </ul>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #fff3e0; border-right: 5px solid #ff9800"
+          >
+            <h4>❌ ما لا تظهره الخريطة التنظيمية</h4>
+            <ul style="padding-right: 15px">
+              <li>المهام اليومية الدقيقة والتفصيلية للموظفين</li>
+              <li>الاتصالات الفعلية غير الرسمية بين الموظفين</li>
+              <li>قوة السلطة الحقيقية أو المواصفات الشخصية لشاغلي الوظائف</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>📖 2. التحليل الوظيفي (Job Analysis)</h3>
+            <p>
+              هو عملية منظمة لجمع وتحليل وتركيب المعلومات التفصيلية عن كل وظيفة
+              للتعرف على طبيعتها، وخصائصها، ومتطلبات إشغالها باستخدام طرق علمية.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h4
+              style="
+                color: #2980b9;
+                border-right: 4px solid #2980b9;
+                padding-right: 10px;
+              "
+            >
+              🔍 الأسئلة السبعة للتحليل
+            </h4>
+            <p>يسعى التحليل الوظيفي للإجابة على سبعة أسئلة جوهرية:</p>
+            <ul
+              style="
+                background: #f8f9fa;
+                padding: 15px 30px;
+                border-radius: 8px;
+              "
+            >
+              <li><b>لماذا</b> يُنفذ العمل؟ (الهدف من الوظيفة)</li>
+              <li><b>ما هي</b> المهام الرئيسية؟</li>
+              <li><b>متى</b> يُنفذ العمل؟</li>
+              <li><b>أين</b> ينفذ العمل؟</li>
+              <li><b>كيف</b> ينفذ العمل؟ (الطرق والأدوات)</li>
+              <li><b>ما هي</b> السلطات الممنوحة؟</li>
+              <li><b>ما هي</b> المؤهلات المطلوبة؟</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h4
+              style="
+                color: #2980b9;
+                border-right: 4px solid #2980b9;
+                padding-right: 10px;
+              "
+            >
+              ⏰ الوقت المناسب لإجراء التحليل
+            </h4>
+            <p>يتم إجراء تحليل الوظائف في الحالات التالية:</p>
+            <ul
+              style="
+                background: #f8f9fa;
+                padding: 15px 30px;
+                border-radius: 8px;
+              "
+            >
+              <li>عند تأسيس المنظمة لأول مرة</li>
+              <li>عند استحداث وظائف جديدة</li>
+              <li>عند حدوث تغيير في أساليب العمل والأنظمة</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>📖 3. أهداف واستخدامات تحليل الوظائف</h3>
+            <p>تخدم عملية التحليل الوظيفي عدة وظائف حيوية في المنظمة:</p>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #f0f7ff; border-right: 5px solid #3498db"
+          >
+            <h4>🎯 تصميم العمل</h4>
+            <p>
+              إعادة هيكلة الوظائف وتجميع المهام بشكل منطقي يعطي الموظف إحساساً
+              بالهدف والاستقرار الوظيفي.
+            </p>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #f0f7ff; border-right: 5px solid #3498db"
+          >
+            <h4>👥 الاختيار والتوظيف</h4>
+            <p>
+              توفير معايير موضوعية وواضحة لاختيار أفضل المرشحين للوظيفة بناءً
+              على متطلباتها الفعلية.
+            </p>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #f0f7ff; border-right: 5px solid #3498db"
+          >
+            <h4>💰 تقييم الوظائف والأجور</h4>
+            <p>
+              تحديد القيمة النسبية لكل وظيفة في المنظمة لضبط الأجور والرواتب
+              بشكل عادل ومنصف.
+            </p>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #f0f7ff; border-right: 5px solid #3498db"
+          >
+            <h4>📊 تقييم الأداء</h4>
+            <p>
+              توفير معايير واضحة لمقارنة أداء الموظف الفعلي بالأداء المتوقع
+              المحدد في الوصف الوظيفي.
+            </p>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #f0f7ff; border-right: 5px solid #3498db"
+          >
+            <h4>🎓 التدريب والتطوير</h4>
+            <p>
+              تحديد الفجوة بين مهارات الموظف الحالية والمتطلبات الفعلية للوظيفة
+              لتصميم برامج تدريبية فعالة.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>📖 4. طرق جمع بيانات تحليل الوظائف</h3>
+            <p>
+              يوجد عدة طرق لجمع معلومات عن الوظائف، لكل منها مميزاتها
+              وتطبيقاتها:
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h4
+              style="
+                color: #c0392b;
+                border-right: 4px solid #c0392b;
+                padding-right: 10px;
+              "
+            >
+              🎙️ المقابلة الشخصية
+            </h4>
+            <p>
+              تُعتبر <b>الأكثر شيوعاً وفعالية</b> لأنها توفر فهماً عميقاً
+              للجوانب السلوكية والإنسانية للعمل. تُجرى بشكل:
+            </p>
+            <ul
+              style="background: white; padding: 12px 30px; border-radius: 8px"
+            >
+              <li><b>فردية:</b> مع الموظف نفسه</li>
+              <li><b>جماعية:</b> مع مجموعة من الموظفين في نفس الوظيفة</li>
+              <li><b>مع المشرفين:</b> للحصول على وجهة نظر الإدارة</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h4
+              style="
+                color: #c0392b;
+                border-right: 4px solid #c0392b;
+                padding-right: 10px;
+              "
+            >
+              👁️ الملاحظة المباشرة
+            </h4>
+            <p>
+              <b>مناسبة جداً للوظائف ذات الأنشطة البدنية المتكررة</b> مثل عمال
+              الإنتاج والمصانع. توفر فهماً واقعياً لكيفية تنفيذ العمل فعلياً.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h4
+              style="
+                color: #c0392b;
+                border-right: 4px solid #c0392b;
+                padding-right: 10px;
+              "
+            >
+              📋 قوائم الاستقصاء
+            </h4>
+            <p>
+              <b>وسيلة سريعة وفعالة</b> للحصول على معلومات من
+              <b>عدد كبير من الموظفين</b> في وقت قصير. تتطلب مهارات لغوية جيدة
+              من المستجيبين.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h4
+              style="
+                color: #c0392b;
+                border-right: 4px solid #c0392b;
+                padding-right: 10px;
+              "
+            >
+              📅 سجلات الأداء اليومي
+            </h4>
+            <p>
+              بيانات ثانوية عن المهام المنفذة والوقت المستغرق.
+              <b>تُستخدم كأداة مساعدة بجانب طرق أخرى</b> وليست كوسيلة وحيدة.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>📖 5. مراحل عملية التحليل ومخرجاتها</h3>
+            <p>تمر عملية التحليل الوظيفي بأربع مراحل منظمة:</p>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #f3e5f5; border-right: 5px solid #9c27b0"
+          >
+            <h4 style="color: #9c27b0">📌 المرحلة الأولى: حصر أنواع الوظائف</h4>
+            <p>
+              تحديد وحصر جميع الوظائف الموجودة بالمنظمة بناءً على الهيكل
+              التنظيمي.
+            </p>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #f3e5f5; border-right: 5px solid #9c27b0"
+          >
+            <h4 style="color: #9c27b0">📌 المرحلة الثانية: جمع المعلومات</h4>
+            <p>
+              جمع المعلومات التفصيلية عن كل وظيفة باستخدام المقابلات والملاحظة
+              والاستقصاءات.
+            </p>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #f3e5f5; border-right: 5px solid #9c27b0"
+          >
+            <h4 style="color: #9c27b0">
+              📌 المرحلة الثالثة: مراجعة المعلومات وتدقيقها
+            </h4>
+            <p>
+              تحليل والتحقق من صحة المعلومات المجمعة والتأكد من دقتها واكتمالها.
+            </p>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #f3e5f5; border-right: 5px solid #9c27b0"
+          >
+            <h4 style="color: #9c27b0">
+              📌 المرحلة الرابعة: إعداد الوصف والتوصيف
+            </h4>
+            <p>
+              كتابة الوصف الوظيفي والمواصفات الوظيفية بناءً على المعلومات
+              المجمعة والموثقة.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>📖 مخرجات العملية</h3>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #fff9e6; border-right: 5px solid #f39c12"
+          >
+            <h4>📄 الوصف الوظيفي (Job Description)</h4>
+            <p>
+              وثيقة تحدد <b>الأنشطة والمسؤوليات وظروف العمل والأمان</b>. تركز
+              على <b>الوظيفة نفسها</b> ككيان مستقل، وتشمل:
+            </p>
+            <ul
+              style="background: white; padding: 12px 30px; border-radius: 8px"
+            >
+              <li>بيانات الوظيفة (المسمى، الإدارة، الرئيس المباشر)</li>
+              <li>الواجبات اليومية والدورية والموسمية</li>
+              <li>المسؤوليات (عن الأموال، الآلات، المواد)</li>
+              <li>ظروف العمل والمخاطر المهنية</li>
+            </ul>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #fff9e6; border-right: 5px solid #f39c12"
+          >
+            <h4>📋 المواصفات الوظيفية (Job Specification)</h4>
+            <p>
+              وثيقة تحدد <b>السمات والمهارات والمؤهلات الواجب توافرها</b>. تركز
+              على <b>الشخص الذي سيشغل الوظيفة</b>، وتشمل:
+            </p>
+            <ul
+              style="background: white; padding: 12px 30px; border-radius: 8px"
+            >
+              <li>المعارف والمهارات الفنية المطلوبة</li>
+              <li>مستوى التعليم والخبرة</li>
+              <li>الخصائص الجسدية والقدرات</li>
+              <li>الصفات والسمات الشخصية</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>📖 6. مشكلات عملية تحليل الوظائف</h3>
+            <p>تواجه عملية التحليل الوظيفي عدة تحديات وعقبات:</p>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #fce4ec; border-right: 5px solid #e91e63"
+          >
+            <h4>⚠️ خوف العاملين من العملية</h4>
+            <p>يشعر العاملون بالخوف من أن يؤدي التحليل إلى:</p>
+            <ul style="padding-right: 15px">
+              <li>تقليص أعداد الموظفين أو إلغاء وظائفهم</li>
+              <li>زيادة أعباء العمل دون أجر إضافي</li>
+              <li>التأثير السلبي على الأجور والرواتب</li>
+            </ul>
+            <p>
+              <b>الحل:</b> إشراك الموظفين في العملية، توضيح الأهداف الحقيقية،
+              وتقديم ضمانات رسمية بعدم إلحاق ضرر.
+            </p>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #fce4ec; border-right: 5px solid #e91e63"
+          >
+            <h4>⚠️ تقادم البيانات الوظيفية</h4>
+            <p>
+              المعلومات المجمعة قد تصبح قديمة مع تغير أساليب العمل والتكنولوجيا.
+            </p>
+            <p>
+              <b>الحل:</b> المراجعة الدورية السنوية للبيانات أو الإبلاغ الفوري
+              عن أي تغييرات.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>🎯 ملخص: الفرق بين التحليل والوصف والمواصفات</h3>
+          </div>
+
+          <div
+            class="info-card"
+            style="background: #e3f2fd; border-right: 5px solid #1976d2"
+          >
+            <p>
+              <b>التحليل الوظيفي (Job Analysis):</b> العملية - جمع وتحليل
+              المعلومات
+            </p>
+            <p>
+              <b>الوصف الوظيفي (Job Description):</b> المخرج - وثيقة عن الوظيفة
+              ذاتها
+            </p>
+            <p>
+              <b>المواصفات الوظيفية (Job Specification):</b> المخرج - وثيقة عن
+              متطلبات الشخص
+            </p>
+          </div>
+        </div>
+
+        <div class="exam-header">📝 امتحان المحاضرة الثالثة</div>
+        <div id="m3-mcq"></div>
+        <div id="m3-tf"></div>
+        <div id="m3-essay"></div>
+        <button class="submit-btn" onclick="checkExam(3)">
+          تصحيح الامتحان
+        </button>
+        <div id="res3" class="result-display"></div>
+      </div>
+    </div>
+    <div id="lec4-page" class="page-content">
+      <div class="container">
+        <div class="top-nav">
+          <h2>المحاضرة 4: تخطيط الموارد البشرية</h2>
+          <button class="back-btn" onclick="backToHome()">🏠 خروج</button>
+        </div>
+        <div class="study-section">
+          <div class="info-card">
+            <h3>1. مفهوم تخطيط الموارد البشرية</h3>
+            <p>
+              يُعرف بأنه <b>"رؤية استراتيجية لاحتياجات المؤسسة"</b>، وهو عملية
+              تقدير احتياجات المنظمة من الكوادر البشرية (كمّاً ونوعاً) لفترة
+              زمنية مستقبلية، بهدف التعامل مع أي فائض أو عجز محتمل في الوقت
+              المناسب.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>2. أهمية وأهداف التخطيط</h3>
+            <p>
+              تكمن أهميته في التنبؤ بالاحتياجات وضمان الاستخدام الأمثل للموارد.
+              وأهم أهدافه:
+            </p>
+            <ul>
+              <li>
+                تلبية احتياجات المنظمة بالكم والنوع المناسب في الوقت المحدد.
+              </li>
+              <li>التخطيط للمسار الوظيفي وسد الشواغر (تقاعد أو استقالة).</li>
+              <li>إعداد برامج التدريب بناءً على الفجوات المهارية.</li>
+              <li>تقدير تكاليف الرواتب وتحسين كفاءة التوظيف.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>3. مسؤولية تخطيط الموارد البشرية</h3>
+            <p>هي مسؤولية مشتركة تتوزع كالتالي:</p>
+            <ul>
+              <li>
+                <b>الإدارة العليا:</b> توفير الدعم واتخاذ القرارات الاستراتيجية
+                بناءً على النتائج.
+              </li>
+              <li>
+                <b>مدير الموارد البشرية:</b> المسؤول الرئيسي عن وضع الخطة وجمع
+                المعلومات.
+              </li>
+              <li>
+                <b>المديرون التنفيذيون:</b> توفير البيانات الدقيقة عن احتياجات
+                إداراتهم الفعلية.
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>4. مراحل وخطوات التخطيط</h3>
+            <p>تمر العملية بخمس مراحل منهجية:</p>
+            <ol>
+              <li>
+                <b>جمع المعلومات:</b> بيانات داخلية وخارجية (سوق العمل،
+                الاقتصاد).
+              </li>
+              <li>
+                <b>تحديد العوامل المؤثرة:</b> حجم القوى العاملة الحالية والمدى
+                الزمني للخطة.
+              </li>
+              <li>
+                <b>التنبؤ بالطلب:</b> عبر طرق (غير كمية) كتقدير الخبراء، أو
+                (كمية) كتحليل الانحدار وعبء العمل.
+              </li>
+              <li>
+                <b>تحليل العرض:</b> دراسة الموقف الحالي عبر مخزون المهارات
+                وسلاسل ماركوف.
+              </li>
+              <li>
+                <b>الموازنة:</b> مقارنة الطلب بالعرض لتحديد حالة (العجز أو
+                الفائض).
+              </li>
+            </ol>
+          </div>
+
+          <div class="info-card">
+            <h3>5. برامج التخطيط (علاج العجز والفائض)</h3>
+            <p>
+              <b>أ- مواجهة العجز:</b> التدريب، تشجيع الاستمرار بعد التقاعد، أو
+              الاستعانة بمتقاعدين (دوام جزئي).
+            </p>
+            <p>
+              <b>ب- مواجهة الفائض:</b> برامج التقاعد المبكر، إعادة التوزيع
+              الجغرافي، أو العمل المرن (تقليص الساعات).
+            </p>
+            <p>
+              <b>ج- التخطيط لمؤسسة جديدة:</b> يتطلب بيانات ديموغرافية وقراءة
+              التحديات المستقبلية بدقة.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>6. فوائد ومشكلات التخطيط</h3>
+            <p>
+              <b>الفوائد:</b> دعم الأهداف الاستراتيجية، تحسين سياسات التدريب،
+              والحد من البطالة المقنعة.
+            </p>
+            <p>
+              <b>المشكلات:</b> ضعف أنظمة المعلومات، نقص الوعي الإداري، نقص
+              الموارد، وعدم اقتناع الإدارة العليا بالتخطيط الاستراتيجي.
+            </p>
+          </div>
+        </div>
+        <div id="quiz4" class="tab-content">
+          <div class="exam-header">📝 امتحان المحاضرة الثالثة</div>
+          <div id="m4-mcq"></div>
+          <div id="m4-tf"></div>
+          <div id="m4-essay"></div>
+
+          <button class="submit-btn" onclick="checkExam(4)">
+            تصحيح الاختبار
+          </button>
+          <div id="res4" class="result-display"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const d1 = {
+        mcq: [
+          {
+            q: "1. بدأت الثورة الصناعية التي تميزت بظهور المصانع الكبيرة في القرن:",
+            os: ["السابع عشر", "الثامن عشر", "التاسع عشر"],
+            a: 1,
+          },
+          {
+            q: "2. يُلقب فريدريك تايلور بـ:",
+            os: [
+              "أبو العلاقات الإنسانية",
+              "أبو الإدارة العلمية",
+              "مؤسس علم النفس الصناعي",
+            ],
+            a: 1,
+          },
+          {
+            q: "3. اعتمد أسلوب 'تايلور' في الإدارة العلمية على دراسة عنصر:",
+            os: ["الوقت والحركة", "الإضاءة والتهوية", "المشاعر الإنسانية"],
+            a: 0,
+          },
+          {
+            q: "4. أثبتت تجارب 'هاوثورن' أن إنتاجية العاملين تتأثر بشكل أساسي بـ:",
+            os: [
+              "تحسين الإضاءة فقط",
+              "زيادة ساعات العمل",
+              "الاهتمام بالعاملين ونمط الإشراف",
+            ],
+            a: 2,
+          },
+          {
+            q: "5. أولى المنظمات التي أخذت بمفاهيم الإدارة العلمية وشروط التعيين هي:",
+            os: [
+              "الشركات التكنولوجية",
+              "الجيش والخدمة المدنية",
+              "النقابات العمالية",
+            ],
+            a: 1,
+          },
+          {
+            q: "6. تُعرف إدارة الموارد البشرية الحديثة بأنها عملية استقطاب وتدريب وتطوير الأفراد و..........:",
+            os: ["فصلهم من العمل", "الإبقاء عليهم", "مراقبتهم إلكترونياً"],
+            a: 1,
+          },
+          {
+            q: "7. تعتبر الموارد البشرية في أي منظمة من أهم:",
+            os: ["الالتزامات المالية", "الأصول المادية", "الأصول الإنتاجية"],
+            a: 2,
+          },
+          {
+            q: "8. من العوامل التي أدت لزيادة أهمية إدارة الموارد البشرية:",
+            os: [
+              "صغر حجم المنظمات",
+              "ارتفاع وعي الموظفين بحقوقهم",
+              "تقليل عدد الموظفين",
+            ],
+            a: 1,
+          },
+          {
+            q: "9. عدد الوظائف الرئيسية لإدارة الموارد البشرية كما وردت في المحاضرة:",
+            os: ["خمس وظائف", "ست وظائف", "ثماني وظائف"],
+            a: 2,
+          },
+          {
+            q: "10. تُدمج الوظائف والأنشطة المتشابهة للموارد البشرية ضمن:",
+            os: ["ميزانية الشركة", "الهيكل التنظيمي", "اللائحة الداخلية"],
+            a: 1,
+          },
+          {
+            q: "11. يختلف شكل الهيكل التنظيمي للموارد البشرية بناءً على عوامل عدة منها:",
+            os: [
+              "رؤية الإدارة العليا للمنظمة",
+              "عدد الطوابق في المبنى",
+              "أسماء الموظفين",
+            ],
+            a: 0,
+          },
+          {
+            q: "12. حق المدير في توجيه مرؤوسيه المباشرين وإعطائهم الأوامر يُسمى:",
+            os: ["السلطة التنفيذية", "السلطة الاستشارية", "السلطة الوظيفية"],
+            a: 0,
+          },
+          {
+            q: "13. السلطة التي تمنح حق تقديم الدعم والمشورة 'غير الملزمة' للإدارات الأخرى هي:",
+            os: ["السلطة التنفيذية", "السلطة الاستشارية", "السلطة الوظيفية"],
+            a: 1,
+          },
+          {
+            q: "14. السلطة التي تمنح مدير الموارد البشرية حق إصدار تعليمات 'ملزمة' في مجالات التخصص تسمى:",
+            os: ["السلطة الوظيفية", "السلطة الاستشارية", "السلطة الشخصية"],
+            a: 0,
+          },
+          {
+            q: "15. وفقاً للقاعدة الذهبية، يمكن تفويض السلطة ولكن لا يمكن تفويض:",
+            os: ["القرارات", "المسؤولية", "المهام"],
+            a: 1,
+          },
+          {
+            q: "16. المسؤولية هي التزام ........... وظيفي للقيام بواجبات محددة:",
+            os: ["أخلاقي", "مؤقت", "اختياري"],
+            a: 0,
+          },
+          {
+            q: "17. ظهرت مفاهيم 'الإثراء الوظيفي' مع حركة:",
+            os: ["الإدارة العلمية", "العلوم السلوكية", "الثورة الصناعية"],
+            a: 1,
+          },
+          {
+            q: "18. شهادات معهد HCRI هي شهادات مهنية متخصصة في مجال:",
+            os: ["المحاسبة", "الموارد البشرية", "الهندسة الصناعية"],
+            a: 1,
+          },
+          {
+            q: "19. ركز التدخل الحكومي بالقوانين في أواخر القرن العشرين على:",
+            os: [
+              "الحد الأدنى للأجور والتأمينات",
+              "أسعار المنتجات",
+              "الصادرات والواردات",
+            ],
+            a: 0,
+          },
+          {
+            q: "20. تهدف إدارة الموارد البشرية لتحقيق أهداف:",
+            os: ["المؤسسة فقط", "الموظف فقط", "المؤسسة والموظف معاً"],
+            a: 2,
+          },
+        ],
+        tf: [
+          {
+            q: "1. أدت الثورة الصناعية في بدايتها إلى سوء ظروف العمل وزيادة الضوضاء والأتربة.",
+            a: "صح",
+          },
+          {
+            q: "2. ظهرت الحركات العمالية والنقابات كرد فعل لإساءة معاملة العمال في المصانع الكبيرة.",
+            a: "صح",
+          },
+          {
+            q: "3. يُعتبر ألتون مايو هو الأب الروحي للإدارة العلمية.",
+            a: "خطأ",
+          },
+          {
+            q: "4. نادى تايلور بضرورة تقسيم العمل بحيث تتولى الإدارة 'التخطيط' والعمال 'التنفيذ'.",
+            a: "صح",
+          },
+          {
+            q: "5. أثبت علم النفس الصناعي أن زيادة الإنتاجية لا ترتبط بالمتطلبات الذهنية والجسمانية للوظيفة.",
+            a: "خطأ",
+          },
+          {
+            q: "6. تجارب 'هاوثورن' أكدت أن العامل يتأثر بالاهتمام الإنساني أكثر من الظروف المادية كالإضاءة.",
+            a: "صح",
+          },
+          {
+            q: "7. إدارة الموارد البشرية الحديثة تهدف فقط لرفع الإنتاجية ولا تبالي بأهداف الموظف الشخصية.",
+            a: "خطأ",
+          },
+          {
+            q: "8. المورد البشري هو أهم أصل إنتاجي لضمان تحقيق الأهداف الاستراتيجية للمنظمة.",
+            a: "صح",
+          },
+          {
+            q: "9. لا يوجد هيكل تنظيمي واحد ومثالي يصلح لجميع أنواع المنظمات.",
+            a: "صح",
+          },
+          {
+            q: "10. الانتشار الجغرافي لنشاط المنظمة يؤثر بشكل مباشر على شكل هيكلها التنظيمي.",
+            a: "صح",
+          },
+          {
+            q: "11. السلطة التنفيذية لمدير الموارد البشرية تمتد لتشمل الموظفين في إدارة التسويق والإنتاج.",
+            a: "خطأ",
+          },
+          {
+            q: "12. السلطة الاستشارية هي سلطة غير ملزمة للإدارات الأخرى.",
+            a: "صح",
+          },
+          {
+            q: "13. يمكن لمدير الموارد البشرية إصدار قرارات ملزمة بشأن الأجور في كل الشركة بناءً على سلطته الوظيفية.",
+            a: "صح",
+          },
+          { q: "14. المسؤولية هي حق إصدار القرارات وتوجيه الآخرين.", a: "خطأ" },
+          {
+            q: "15. تفويض السلطة يعني إعفاء المدير من مسؤوليته تجاه النتائج.",
+            a: "خطأ",
+          },
+          {
+            q: "16. حركة العلوم السلوكية ساهمت في تغيير وظائف إدارة الأفراد لتشمل تخطيط المسار الوظيفي.",
+            a: "صح",
+          },
+          {
+            q: "17. كانت منظمات الجيش من أوائل الجهات التي منعت الفصل التعسفي واهتمت بأنظمة الأجور.",
+            a: "صح",
+          },
+          {
+            q: "18. تقييم الأداء والتدريب هما من الوظائف الرئيسية الثمانية للموارد البشرية.",
+            a: "صح",
+          },
+          {
+            q: "19. بدأت الحاجة لإدارة موارد بشرية متخصصة عندما تعقدت العلاقات بين أصحاب العمل والعمال.",
+            a: "صح",
+          },
+          {
+            q: "20. الشهادات المهنية مثل HCRI لا تتطلب اجتياز امتحانات، بل تمنح بالخبرة فقط.",
+            a: "خطأ",
+          },
+        ],
+        essay: [
+          {
+            q: "س1: اشرح باختصار التطور التاريخي لإدارة الموارد البشرية منذ الثورة الصناعية وحتى ظهور حركة العلاقات الإنسانية.",
+            a: "بدأ بـ الثورة الصناعية (ظروف سيئة)، ثم الحركات العمالية (المطالبة بالحقوق)، ثم الإدارة العلمية لتايلور (دراسة الوقت والحركة وفصل التخطيط عن التنفيذ)، ثم علم النفس الصناعي، وأخيراً حركة العلاقات الإنسانية التي أثبتت أهمية الاهتمام بالعامل.",
+          },
+          {
+            q: "س2: قارن بين أنواع السلطات الثلاث (التنفيذية، الاستشارية، الوظيفية) التي يمارسها مدير الموارد البشرية.",
+            a: "التنفيذية: توجيه المرؤوسين المباشرين. الاستشارية: تقديم نصح غير ملزم للإدارات الأخرى. الوظيفية: إصدار تعليمات ملزمة في مجال التخصص لجميع الإدارات.",
+          },
+          {
+            q: "س3: ما هي الأسباب التي تجعل إدارة الموارد البشرية تحتل مكانة محورية في المنظمات الحديثة؟ وما العوامل التي تحدد شكل هيكلها التنظيمي؟",
+            a: "الأهمية: البشر أهم أصل، زيادة حجم المنظمات، ارتفاع وعي الموظفين. عوامل الهيكل: حجم المنظمة، طبيعة العمل، رؤية الإدارة العليا، الانتشار الجغرافي.",
+          },
+        ],
+      };
+
+      const d2 = {
+        mcq: [
+          {
+            q: "1. يُعتبر المورد البشري في المنشأة الحديثة:",
+            os: [
+              "عبئاً مالياً ثانوياً",
+              "أهم موارد المنشأة وأغلى عناصر التكلفة",
+              "وسيلة إنتاج يمكن استبدالها بالآلات",
+            ],
+            a: 1,
+          },
+          {
+            q: "2. الهدف الذي يسعى للالتزام بالمسئولية الاجتماعية والأخلاقية والقوانين هو:",
+            os: ["الهدف التنظيمي", "الهدف الاجتماعي", "الهدف الوظيفي"],
+            a: 1,
+          },
+          {
+            q: "3. تحقيق الفاعلية التنظيمية من خلال التخطيط والاختيار والتدريب يندرج تحت:",
+            os: ["الهدف التنظيمي", "هدف الأفراد", "الهدف الاجتماعي"],
+            a: 0,
+          },
+          {
+            q: "4. يقصد بالهدف الوظيفي للموارد البشرية:",
+            os: [
+              "مساعدة الأفراد في أهدافهم الشخصية",
+              "إشباع حاجات المنظمة من الكوادر دون زيادة أو نقص",
+              "تقليل الآثار السلبية للمجتمع",
+            ],
+            a: 1,
+          },
+          {
+            q: "5. تؤمن الشركات الحديثة أن الوصول إلى التميز يمر عبر الموازنة بين:",
+            os: [
+              "الربح السريع وتقليل العمالة",
+              "أهداف الشركة وأهداف العاملين",
+              "الآلات والتكنولوجيا فقط",
+            ],
+            a: 1,
+          },
+          {
+            q: "6. أي من الشركات التالية ذُكرت كأمثلة على المنافسة العالمية؟",
+            os: [
+              "نوكيا وبلاك بيري",
+              "Apple وSony وMercedes-Benz",
+              "فورد وجنرال موتورز",
+            ],
+            a: 1,
+          },
+          {
+            q: "7. لجوء الشركات لنقل بعض المهام لدول أخرى للاستفادة من رخص العمالة يسمى:",
+            os: [
+              "التوظيف المحلي",
+              "وظائف خارج الحدود (Outsourcing)",
+              "التخطيط الوظيفي",
+            ],
+            a: 1,
+          },
+          {
+            q: "8. نظام التصنيع الذي يقلل الحاجة للمخزون ويُسرع دورة الإنتاج هو:",
+            os: [
+              "نظام العمل عن بعد",
+              "نظام الوقت المحدد (Just-in-Time)",
+              "نظام الإنتاج الكمي",
+            ],
+            a: 1,
+          },
+          {
+            q: "9. سمحت التكنولوجيا بانتشار نمط عمل جديد يُعرف بـ:",
+            os: [
+              "العمل اليدوي الصرف",
+              "العمل عن بعد (Telecommuting)",
+              "العمل الصناعي التقليدي",
+            ],
+            a: 1,
+          },
+          {
+            q: "10. المحرك الأساسي للقيمة في المنظمات الحديثة والتركيز الحالي هو:",
+            os: [
+              "رأس المال المادي",
+              "رأس المال البشري",
+              "حجم المخازن والمعدات",
+            ],
+            a: 1,
+          },
+          {
+            q: "11. عملية تحديد الأهداف بعيدة المدى للمنظمة وكيفية تحقيقها تسمى:",
+            os: ["التخطيط التشغيلي", "التخطيط الاستراتيجي", "الرقابة الإدارية"],
+            a: 1,
+          },
+          {
+            q: "12. تهدف مواءمة نقاط القوة والضعف الداخلية مع الفرص والتهديدات الخارجية إلى تحقيق:",
+            os: ["أرباح مؤقتة", "ميزة تنافسية", "تقليص حجم العمالة"],
+            a: 1,
+          },
+          {
+            q: "13. يُعرف اندماج الاقتصادات الوطنية في نظام عالمي واحد بـ:",
+            os: ["الخصخصة", "العولمة (Globalization)", "التوطين"],
+            a: 1,
+          },
+          {
+            q: "14. من التحديات الحديثة الانتقال من التركيز على التشغيل فقط إلى:",
+            os: [
+              "الهرم الرأسي للسلطة",
+              "الربط برؤية الشركة",
+              "فصل الإدارة عن الأفراد",
+            ],
+            a: 1,
+          },
+          {
+            q: "15. اتخاذ القرارات بناءً على معايير أخلاقية لضمان العدالة والشفافية يندرج تحت:",
+            os: [
+              "الأخلاق المهنية",
+              "المهارات التكنولوجية",
+              "التخطيط الاستراتيجي",
+            ],
+            a: 0,
+          },
+          {
+            q: "16. عندما تساعد المنظمة الموظف في تحقيق أهدافه الشخصية، فإنها تحقق:",
+            os: ["الهدف الوظيفي", "هدف الأفراد", "الهدف الاجتماعي"],
+            a: 1,
+          },
+          {
+            q: "17. تنمية الولاء والانتماء ورفع مستوى الرضا الوظيفي يساهم في:",
+            os: [
+              "زيادة التكاليف فقط",
+              "زيادة العطاء بين الموظفين",
+              "تقليل الحاجة للتدريب",
+            ],
+            a: 1,
+          },
+          {
+            q: "18. العولمة أدت لظهور 'الملكية العالمية' والتي تعني:",
+            os: [
+              "ملكية الدولة للشركات",
+              "ملكية الشركات لمستثمرين من دول مختلفة",
+              "ملكية الموظفين للشركة",
+            ],
+            a: 1,
+          },
+          {
+            q: "19. وظائف قطاع الخدمات في البيئة المتغيرة أصبحت:",
+            os: [
+              "تتراجع عالمياً",
+              "تشكل نسبة كبيرة من القوى العاملة",
+              "لا تتطلب مهارات خاصة",
+            ],
+            a: 1,
+          },
+          {
+            q: "20. الإدارة الاستراتيجية للموارد البشرية هي مجموعة من:",
+            os: [
+              "القرارات والإجراءات لتحقيق الأهداف",
+              "الأوامر الصارمة والرقابة",
+              "القوانين الحكومية فقط",
+            ],
+            a: 0,
+          },
+        ],
+        tf: [
+          {
+            q: "1. تعتبر الموارد البشرية المحرك الأساسي لنجاح المنظمات والتنمية الاقتصادية.",
+            a: "صح",
+          },
+          {
+            q: "2. الأهداف التنظيمية للموارد البشرية هي غاية في ذاتها وليست وسيلة.",
+            a: "خطأ",
+          },
+          {
+            q: "3. الهدف الاجتماعي يشمل الالتزام بالقوانين المنظمة للعلاقة مع المنظمات العمالية.",
+            a: "صح",
+          },
+          {
+            q: "4. يتم التعامل مع الموارد البشرية في الفكر الحديث كـ 'تكلفة' يجب تقليلها فقط.",
+            a: "خطأ",
+          },
+          {
+            q: "5. أدى التطور الاقتصادي إلى ضرورة تطوير طرق جديدة في الاختيار والتعيين.",
+            a: "صح",
+          },
+          {
+            q: "6. العولمة تعني انفصال الاقتصادات الوطنية عن النظام العالمي.",
+            a: "خطأ",
+          },
+          {
+            q: "7. وظائف التكنولوجيا المتقدمة تتطلب مهارات عالية في مجال التكنولوجيا.",
+            a: "صح",
+          },
+          {
+            q: "8. نظام (Just-in-Time) يزيد من حجم المخزون لضمان استمرار الإنتاج.",
+            a: "خطأ",
+          },
+          {
+            q: "9. العمل عن بعد (Telecommuting) أثر على هياكل العمل التقليدية.",
+            a: "صح",
+          },
+          {
+            q: "10. التخطيط الاستراتيجي يركز فقط على الأهداف قصيرة المدى.",
+            a: "خطأ",
+          },
+          {
+            q: "11. تحقيق ميزة تنافسية يتطلب مواءمة القوة الداخلية مع التهديدات الخارجية.",
+            a: "صح",
+          },
+          {
+            q: "12. 'هدف الأفراد' يسعى لزيادة انتمائهم وولائهم عبر المكافآت والحوافز.",
+            a: "صح",
+          },
+          {
+            q: "13. إعادة هيكلة الشركة من التحديات التي تضمن الانضباط والرقابة.",
+            a: "صح",
+          },
+          { q: "14. العولمة أدت لزيادة المنافسة المحلية فقط.", a: "خطأ" },
+          { q: "15. التوظيف الدولي يهدف للبحث عن الكفاءات عالمياً.", a: "صح" },
+          {
+            q: "16. 'وظائف خارج الحدود' تعني توظيف المواطنين المحليين فقط.",
+            a: "خطأ",
+          },
+          {
+            q: "17. الموارد البشرية هي أغلى عناصر التكلفة في المنشأة.",
+            a: "صح",
+          },
+          {
+            q: "18. الهرم الرأسي للسلطة هو التوجه الحديث الذي تدعو إليه الإدارة الاستراتيجية.",
+            a: "خطأ",
+          },
+          {
+            q: "19. العدالة والشفافية تضمنها ممارسة 'الأخلاق المهنية'.",
+            a: "صح",
+          },
+          {
+            q: "20. إدارة الموارد البشرية لا تتأثر بالمتغيرات البيئية العالمية.",
+            a: "خطأ",
+          },
+        ],
+        essay: [
+          {
+            q: "س1: اشرح الأهداف الأربعة الأساسية لإدارة الموارد البشرية.",
+            a: "1- اجتماعي: مسئولية تجاه المجتمع. 2- تنظيمي: فاعلية التنظيم. 3- وظيفي: احتياجات المنظمة. 4- أفراد: أهداف الموظف الشخصية.",
+          },
+          {
+            q: "س2: ناقش أثر العولمة على بيئة الموارد البشرية الحديثة.",
+            a: "زيادة المنافسة العالمية، الملكية العالمية، التوظيف الدولي، وظهور الاستعانة بمصادر خارجية (Outsourcing).",
+          },
+          {
+            q: "س3: كيف أثرت التكنولوجيا الحديثة على طبيعة العمل وهياكله؟",
+            a: "أنظمة Just-in-Time، العمل عن بعد، والتركيز على رأس المال البشري المعرفي بدلاً من المادي.",
+          },
+        ],
+      };
+
+      const d3 = {
+        mcq: [
+          {
+            q: "1. تمثل الخريطة التنظيمية:",
+            os: [
+              "مسميات الوظائف فقط",
+              "الأنشطة غير الرسمية",
+              "حدود السلطات والمسؤوليات ونطاق الإشراف",
+            ],
+            a: 2,
+          },
+          {
+            q: "2. من الأمور التي لا تظهرها الخرائط التنظيمية:",
+            os: [
+              "التسلسل الإداري",
+              "الاتصالات الفعلية بين الموظفين",
+              "مسميات الأقسام",
+            ],
+            a: 1,
+          },
+          {
+            q: "3. يُقصد بالتحليل الوظيفي عملية جمع وتحليل المعلومات لـ:",
+            os: [
+              "تحديد الرواتب فقط",
+              "التعرف على طبيعة الوظيفة ومتطلبات إشغالها",
+              "مراقبة غياب الموظفين",
+            ],
+            a: 1,
+          },
+          {
+            q: "4. يتم إجراء تحليل الوظائف عند:",
+            os: [
+              "استحداث وظائف جديدة فقط",
+              "حدوث تغيير في أنظمة العمل فقط",
+              "جميع ما سبق",
+            ],
+            a: 2,
+          },
+          {
+            q: "5. تساعد عملية تحليل الوظائف في 'تصميم العمل' من خلال:",
+            os: [
+              "تجميع المهام بشكل منطقي يعطي الموظف إحساساً بالهدف",
+              "معاقبة الموظفين المقصرين",
+              "زيادة ساعات العمل",
+            ],
+            a: 0,
+          },
+          {
+            q: "6. الأساس الذي تُبنى عليه قرارات 'الترقية والنقل' هو:",
+            os: [
+              "رغبة المدير الشخصية",
+              "مدى توافق مهارات الموظف مع متطلبات الوظيفة",
+              "سنوات الخبرة فقط",
+            ],
+            a: 1,
+          },
+          {
+            q: "7. الطريقة الأكثر شيوعاً في جمع المعلومات لفهم الجوانب السلوكية هي:",
+            os: ["المقابلة الشخصية", "الملاحظة المباشرة", "سجلات الأداء"],
+            a: 0,
+          },
+          {
+            q: "8. الملاحظة المباشرة تكون مناسبة جداً لوظائف:",
+            os: [
+              "التفكير الإبداعي",
+              "الأنشطة البدنية المتكررة مثل عمال الإنتاج",
+              "الإدارة العليا",
+            ],
+            a: 1,
+          },
+          {
+            q: "9. تتميز قوائم الاستقصاء بأنها:",
+            os: [
+              "بطيئة جداً",
+              "تمكن من الحصول على معلومات من عدد كبير بسرعة",
+              "مجهدة للمحلل",
+            ],
+            a: 1,
+          },
+          {
+            q: "10. تعتبر سجلات الأداء اليومي أداة مساعدة بجانب:",
+            os: [
+              "الميزانية العمومية",
+              "المقابلة والملاحظة",
+              "الهيكل التنظيمي فقط",
+            ],
+            a: 1,
+          },
+          {
+            q: "11. تبدأ مراحل تحليل الوظائف بـ:",
+            os: [
+              "جمع المعلومات",
+              "حصر أنواع الوظائف في المنظمة",
+              "كتابة الوصف الوظيفي",
+            ],
+            a: 1,
+          },
+          {
+            q: "12. المواصفات الوظيفية (Job Specification) تركز على:",
+            os: [
+              "متطلبات البيئة المادية",
+              "السمات والمهارات الواجب توافرها في الشخص",
+              "ميزانية الإدارة",
+            ],
+            a: 1,
+          },
+          {
+            q: "13. الوثيقة التي تحدد الأنشطة والمسؤوليات تسمى:",
+            os: [
+              "بطاقة الأداء المتوازن",
+              "الوصف الوظيفي (Job Description)",
+              "عقد العمل",
+            ],
+            a: 1,
+          },
+          {
+            q: "14. يُستخدم التحليل الوظيفي في 'تخطيط القوى العاملة' لـ:",
+            os: [
+              "تحديد الرواتب",
+              "حساب عدد الموظفين المطلوبين بناءً على حجم العمل",
+              "تدريب الجدد",
+            ],
+            a: 1,
+          },
+          {
+            q: "15. تُستخدم نتائج التحليل في 'تقييم الوظائف' بهدف:",
+            os: [
+              "تحديد القيمة النسبية لكل وظيفة لضبط الأجور",
+              "اختيار الموظفين",
+              "تبسيط العمل",
+            ],
+            a: 0,
+          },
+          {
+            q: "16. عند جمع المعلومات، تشمل 'واجبات الوظيفة':",
+            os: [
+              "المسمى الوظيفي فقط",
+              "المهام الرئيسية والوقت المستغرق لكل منها",
+              "تاريخ تأسيس الشركة",
+            ],
+            a: 1,
+          },
+          {
+            q: "17. من مشكلات تحليل الوظائف التي يواجهها المحلل:",
+            os: [
+              "قلة البيانات",
+              "خوف العاملين وعدم ثقتهم في أهداف العملية",
+              "كثرة عدد الموظفين",
+            ],
+            a: 1,
+          },
+          {
+            q: "18. لمواجهة تقادم البيانات الوظيفية، يمكن اتباع طريقة:",
+            os: [
+              "المراجعة الدورية السنوية",
+              "إلغاء التحليل القديم",
+              "تجاهل التغييرات البسيطة",
+            ],
+            a: 0,
+          },
+          {
+            q: "19. في 'تحليل وظائف متعددة الأبعاد'، يجب أن ينصب التحليل على:",
+            os: [
+              "جودة أداء الموظف",
+              "مهام ومسؤوليات الوظيفة نفسها",
+              "شخصية العامل",
+            ],
+            a: 1,
+          },
+          {
+            q: "20. توضيح أن الوصف الوظيفي 'إطار عام وليس قائمة حصرية' يساعد في:",
+            os: ["التعامل مع الموظفين الجدد", "تقليل الأجور", "إلغاء الوظائف"],
+            a: 0,
+          },
+        ],
+        tf: [
+          {
+            q: "1. الخريطة التنظيمية هي هدف في حد ذاته وليست وسيلة.",
+            a: "خطأ",
+          },
+          {
+            q: "2. تظهر الخريطة التنظيمية وصف المهام اليومية الدقيقة للوظائف.",
+            a: "خطأ",
+          },
+          {
+            q: "3. يُعد تحديد المسؤول عن كل إدارة من فوائد وجود الخريطة التنظيمية.",
+            a: "صح",
+          },
+          {
+            q: "4. عملية تحليل الوظائف تنتهي دائماً بعملية 'توصيف الوظائف'.",
+            a: "صح",
+          },
+          {
+            q: "5. يساعد تحليل الوظائف في تحديد الفجوة بين مهارات الموظف الحالية والمطلوبة.",
+            a: "صح",
+          },
+          {
+            q: "6. يُستخدم التحليل الوظيفي كأساس لتحديد الأجور والرواتب بشكل عادل.",
+            a: "صح",
+          },
+          {
+            q: "7. المقابلة الجماعية تُجرى مع موظفين يشغلون وظائف مختلفة تماماً.",
+            a: "خطأ",
+          },
+          {
+            q: "8. الملاحظة المباشرة لا تعطي فهماً عميقاً لسلوكيات الموظف أثناء العمل.",
+            a: "خطأ",
+          },
+          {
+            q: "9. يُفضل استخدام قوائم الاستقصاء مع المجموعات التي تمتلك مهارات لغوية جيدة.",
+            a: "صح",
+          },
+          {
+            q: "10. سجلات الأداء اليومي كافية بمفردها لجمع كل معلومات الإشراف وظروف العمل.",
+            a: "خطأ",
+          },
+          {
+            q: "11. المرحلة الثالثة من مراحل تحليل الوظائف هي 'مراجعة المعلومات وتدقيقها'.",
+            a: "صح",
+          },
+          {
+            q: "12. الوصف الوظيفي (Job Description) يحدد السمات الشخصية والجسدية للموظف.",
+            a: "خطأ",
+          },
+          {
+            q: "13. بطاقة الوصف الوظيفي تتضمن مسؤولية الموظف عن الأموال والآلات والمواد الخام.",
+            a: "صح",
+          },
+          {
+            q: "14. يساعد التحليل الوظيفي في تحديد الأنشطة المكررة لتبسيط الإجراءات.",
+            a: "صح",
+          },
+          {
+            q: "15. تقييم أداء العاملين يُبنى على المهام المحددة في الوصف الوظيفي.",
+            a: "صح",
+          },
+          {
+            q: "16. الخوف من تأثر الأجور سلباً هو أحد أسباب عدم ثقة الموظفين في التحليل الوظيفي.",
+            a: "صح",
+          },
+          {
+            q: "17. طريقة 'الإبلاغ الفوري' عن التغييرات قد تؤدي لإهمال الوظائف التي لا تخضع لتغييرات.",
+            a: "صح",
+          },
+          {
+            q: "18. عند تحليل وظائف يؤديها أكثر من عامل، يجب التركيز على أداء العامل لا الوظيفة.",
+            a: "خطأ",
+          },
+          {
+            q: "19. تحليل الوظائف يوفر بيانات موضوعية تُغني عن الاعتماد على التجربة والخطأ.",
+            a: "صح",
+          },
+          {
+            q: "20. الخريطة التنظيمية توضح مدى قرب نظام الرقابة على الأفراد أو تساهله.",
+            a: "خطأ",
+          },
+        ],
+        essay: [
+          {
+            q: "س1: قارن بين الوصف الوظيفي (Job Description) والمواصفات الوظيفية (Job Specification).",
+            a: "الوصف الوظيفي: يركز على الوظيفة (أنشطة، مسؤوليات، ظروف عمل). المواصفات الوظيفية: تركز على شاغل الوظيفة (مهارات، تعليم، خبرة، سمات جسدية).",
+          },
+          {
+            q: "س2: اشرح أربعاً من فوائد تحليل الوظائف وكيف تساهم في رفع كفاءة الإدارة.",
+            a: "1- الاختيار: معايير موضوعية. 2- تقييم الوظائف: عدالة الأجور. 3- التدريب: تحديد الفجوات المهارية. 4- تبسيط العمل: حذف الأنشطة المكررة.",
+          },
+          {
+            q: "س3: ما هي مشكلة 'خوف العاملين' أثناء التحليل، وكيف يمكن التغلب عليها؟",
+            a: "المشكلة: الخوف من زيادة الأعباء أو تقليص الرواتب. الحل: إشراك الموظفين، توضيح الأهداف، وتقديم ضمانات رسمية بعدم الضرر.",
+          },
+        ],
+      };
+      const d4 = {
+        mcq: [
+          {
+            q: "1. يُعرف تخطيط الموارد البشرية بأنه:",
+            os: [
+              "عملية مراقبة الموظفين يومياً",
+              "رؤية استراتيجية لاحتياجات المؤسسة المستقبلية",
+              "مجرد تسجيل الحضور والانصراف",
+            ],
+            a: 1,
+          },
+          {
+            q: "2. الهدف الأساسي من تخطيط الموارد البشرية هو التعامل مع:",
+            os: [
+              "الميزانية السنوية فقط",
+              "أي فائض أو عجز محتمل في الموارد البشرية",
+              "صيانة الآلات والمعدات",
+            ],
+            a: 1,
+          },
+          {
+            q: "3. يُعتبر تخطيط الموارد البشرية حجر الزاوية في الإدارة لاعتماده على بيانات:",
+            os: [
+              "التحليل والتوصيف الوظيفي",
+              "الموردين الخارجيين",
+              "مبيعات السنة الماضية فقط",
+            ],
+            a: 0,
+          },
+          {
+            q: "4. تعتبر مسؤولية تخطيط الموارد البشرية مسؤولية:",
+            os: [
+              "مدير الموارد البشرية وحده",
+              "الإدارة العليا وحدها",
+              "مشتركة بين الإدارة العليا والموارد والتنفيذيين",
+            ],
+            a: 2,
+          },
+          {
+            q: "5. المرحلة الأولى في عملية تخطيط الموارد البشرية هي:",
+            os: [
+              "التنبؤ بالطلب",
+              "جمع المعلومات (الداخلية والخارجية)",
+              "الموازنة",
+            ],
+            a: 1,
+          },
+          {
+            q: "6. من مصادر المعلومات 'الخارجية' التي يجب جمعها عند التخطيط:",
+            os: [
+              "خطط المنظمة المستقبلية",
+              "ظروف سوق العمل والمنافسة",
+              "مستوى التكنولوجيا الحالي بالشركة",
+            ],
+            a: 1,
+          },
+          {
+            q: "7. أسلوب للتنبؤ بالطلب يعتمد على إجماع الخبراء عبر المكاتبات دون لقاء مباشر:",
+            os: ["العصف الذهني", "أسلوب دلفاي", "الجماعة الاسمية"],
+            a: 1,
+          },
+          {
+            q: "8. يُستخدم 'أسلوب احتياجات الإدارة' للتنبؤ بالطلب بناءً على:",
+            os: [
+              "تقدير كل مدير لاحتياجات إدارته",
+              "آراء العملاء",
+              "ميزانية الدولة",
+            ],
+            a: 0,
+          },
+          {
+            q: "9. أي مما يلي يُعد من الطرق 'الكمية' (Quantitative) للتنبؤ بالطلب؟",
+            os: [
+              "تقدير الخبراء",
+              "تحليل عبء العمل (Workload Analysis)",
+              "الاتجاه العام",
+            ],
+            a: 1,
+          },
+          {
+            q: "10. المعادلة الصحيحة لحساب عدد الموارد البشرية في تحليل عبء العمل هي:",
+            os: [
+              "العبء الفردي / العبء الإجمالي",
+              "العبء الإجمالي / عبء العمل الفردي",
+              "عدد الساعات × الإنتاج",
+            ],
+            a: 1,
+          },
+          {
+            q: "11. يُستخدم 'مخزون المهارات' (Skills Inventory) في مرحلة:",
+            os: [
+              "تحليل الطلب",
+              "تحليل العرض (دراسة الموقف الحالي)",
+              "جمع المعلومات الخارجية",
+            ],
+            a: 1,
+          },
+          {
+            q: "12. الأداة المستخدمة لتحديد المرشحين لشغل المناصب الإدارية الشاغرة مستقبلاً:",
+            os: [
+              "خرائط الإحلال (Replacement Charts)",
+              "سلاسل ماركوف",
+              "العصف الذهني",
+            ],
+            a: 0,
+          },
+          {
+            q: "13. تحليل دوران العمل (Turnover Analysis) يساعد في:",
+            os: [
+              "زيادة الرواتب",
+              "تقدير عدد الموظفين المتوقع فقدهم",
+              "تعيين مديرين جدد",
+            ],
+            a: 1,
+          },
+          {
+            q: "14. تظهر حالة 'الفائض' (Surplus) عندما:",
+            os: [
+              "يكون الطلب أكبر من العرض",
+              "يتجاوز عرض الموارد البشرية الطلب عليها",
+              "يتساوى العرض والطلب",
+            ],
+            a: 1,
+          },
+          {
+            q: "15. لمواجهة 'العجز' في العمالة، يمكن للمنظمة اللجوء إلى:",
+            os: [
+              "برامج التقاعد المبكر",
+              "برامج التدريب أو الاستعانة بالمتقاعدين",
+              "تقليص ساعات العمل",
+            ],
+            a: 1,
+          },
+          {
+            q: "16. برامج العمل المرنة (تقليص أيام أو ساعات العمل) هي حل مناسب لمشكلة:",
+            os: ["العجز", "الفائض (الزوائد)", "نقص التكنولوجيا"],
+            a: 1,
+          },
+          {
+            q: "17. من التحديات التي يواجهها التخطيط عند إنشاء مؤسسة جديدة:",
+            os: [
+              "قراءة التحديات في البيئة الخارجية",
+              "إلغاء الوظائف الحالية",
+              "زيادة الضرائب",
+            ],
+            a: 0,
+          },
+          {
+            q: "18. يؤدي ضعف أنظمة المعلومات في المنظمة إلى:",
+            os: [
+              "زيادة الأرباح",
+              "التأثير سلبياً على جودة خطة الموارد البشرية",
+              "سرعة اتخاذ القرارات",
+            ],
+            a: 1,
+          },
+          {
+            q: "19. يقصد بـ 'البطالة المقنعة' التي يساعد التخطيط في الحد منها:",
+            os: [
+              "عدم وجود موظفين",
+              "وجود موظفين أكبر من الحاجة الفعلية للعمل",
+              "استقالة الموظفين الأكفاء",
+            ],
+            a: 1,
+          },
+          {
+            q: "20. يعتبر 'معامل الارتباط' طريقة للتنبؤ تعتمد على العلاقة بين:",
+            os: [
+              "متغيرين (مثل المبيعات وعدد الموظفين)",
+              "المدير والموظف",
+              "الشركة والمنافسين",
+            ],
+            a: 0,
+          },
+        ],
+        tf: [
+          {
+            q: "1. تخطيط الموارد البشرية يهدف لضمان توفر النوع والعدد الصحيح في الوقت المناسب.",
+            a: "صح",
+          },
+          {
+            q: "2. تعتبر بيانات تحليل وتوصيف الوظائف غير ضرورية لعملية التخطيط.",
+            a: "خطأ",
+          },
+          {
+            q: "3. يقتصر جمع المعلومات في المرحلة الأولى على البيانات الداخلية للمنظمة فقط.",
+            a: "خطأ",
+          },
+          {
+            q: "4. درجة التأكد من التوقعات والمدى الزمني للخطة من العوامل المؤثرة في الطلب.",
+            a: "صح",
+          },
+          {
+            q: "5. أسلوب العصف الذهني يشجع الخبراء على توليد الأفكار دون نقدها.",
+            a: "صح",
+          },
+          {
+            q: "6. أسلوب 'دلفاي' يتطلب اجتماع الخبراء وجهاً لوجه لمناقشة الاحتياجات.",
+            a: "خطأ",
+          },
+          {
+            q: "7. تحليل الاتجاه العام يستخدم البيانات التاريخية للتنبؤ بالزيادة أو النقص.",
+            a: "صح",
+          },
+          {
+            q: "8. الطرق الكمية تعتمد على الخبرة والتقدير الشخصي للمديرين.",
+            a: "خطأ",
+          },
+          {
+            q: "9. تحليل عبء العمل يحدد الموظفين بناءً على حجم الإنتاج والوقت اللازم.",
+            a: "صح",
+          },
+          {
+            q: "10. مخزون المهارات هو قاعدة بيانات شاملة عن مهارات وخبرات الموظفين الحاليين.",
+            a: "صح",
+          },
+          {
+            q: "11. سلاسل ماركوف تُستخدم لتحليل تدفقات الموظفين بين المستويات الإدارية.",
+            a: "صح",
+          },
+          {
+            q: "12. معدل ترك الخدمة = (إجمالي التاركين للخدمة / متوسط عدد الأفراد) × 100.",
+            a: "صح",
+          },
+          {
+            q: "13. تظهر حالة 'العجز' عندما يكون هناك نقص في الموارد البشرية ويجب سده.",
+            a: "صح",
+          },
+          {
+            q: "14. برامج التقاعد المبكر هي وسيلة فعالة لسد الشواغر في حالات العجز.",
+            a: "خطأ",
+          },
+          {
+            q: "15. يمكن مواجهة العجز بتشجيع الموظفين المتقاعدين على الاستمرار في العمل.",
+            a: "صح",
+          },
+          {
+            q: "16. إعادة التوزيع الجغرافي تستخدم لحل مشكلة الفائض في بعض المناطق.",
+            a: "صح",
+          },
+          {
+            q: "17. التخطيط لإنشاء مؤسسة جديدة لا يتطلب موافقة أو توافق مع رؤى الممولين.",
+            a: "خطأ",
+          },
+          {
+            q: "18. نقص الوعي الإداري بأهمية التقدير الدقيق للاحتياجات يُعد من عقبات التخطيط.",
+            a: "صح",
+          },
+          {
+            q: "19. عدم اقتناع الإدارة العليا بالتخطيط الاستراتيجي لا يؤثر على نجاح العملية.",
+            a: "خطأ",
+          },
+          {
+            q: "20. تخطيط الموارد البشرية يساهم في تحسين سياسات الاختيار والتعيين والتدريب.",
+            a: "صح",
+          },
+        ],
+        essay: [
+          {
+            q: "س1: اشرح مراحل عملية تخطيط الموارد البشرية بالتفصيل.",
+            a: "1- جمع المعلومات (داخلية وخارجية). 2- تحديد العوامل المؤثرة. 3- التنبؤ بالطلب (كمي وغير كمي). 4- تحليل العرض (الموارد الحالية). 5- الموازنة (عجز أو فائض).",
+          },
+          {
+            q: "س2: قارن بين الطرق 'الكمية' و'غير الكمية' في التنبؤ بالطلب.",
+            a: "غير الكمية: تعتمد على الخبرة والتقدير (مثل دلفاي، احتياجات الإدارة). الكمية: تعتمد على الحسابات والرياضيات (مثل تحليل الانحدار وعبء العمل).",
+          },
+          {
+            q: "س3: ناقش حلول التعامل مع حالتي 'العجز' و'الفائض' في العمالة.",
+            a: "العجز: تدريب، توظيف، أو تشجيع الاستمرار بعد التقاعد. الفائض: تقاعد مبكر بحوافز، إعادة توزيع جغرافي، أو برامج العمل المرنة (تقليص الساعات).",
+          },
+        ],
+      };
+
+      function showLec(n) {
+        document
+          .querySelectorAll(".page-content")
+          .forEach((p) => (p.style.display = "none"));
+        document.getElementById("home-screen").style.display = "none";
+
+        const targetPage = document.getElementById("lec" + n + "-page");
+        if (targetPage) {
+          targetPage.style.display = "block";
+        }
+        window.scrollTo(0, 0);
+      }
+
+      function backToHome() {
+        document
+          .querySelectorAll(".page-content")
+          .forEach((p) => (p.style.display = "none"));
+        document.getElementById("home-screen").style.display = "flex";
+
+        document
+          .querySelectorAll('input[type="radio"]')
+          .forEach((radio) => (radio.checked = false));
+
+        document
+          .querySelectorAll("textarea")
+          .forEach((area) => (area.value = ""));
+
+        document.querySelectorAll(".result-display").forEach((res) => {
+          res.style.display = "none";
+          res.innerHTML = "";
+        });
+
+        // 5. مسح ألوان التصحيح (الأخضر والأحمر) من الإجابات
+        document.querySelectorAll(".correct-bg, .wrong-bg").forEach((el) => {
+          el.classList.remove("correct-bg", "wrong-bg");
+        });
+
+        // 6. إخفاء الإجابات النموذجية مرة أخرى
+        document.querySelectorAll(".model-answer").forEach((ans) => {
+          ans.style.display = "none";
+        });
+      }
+
+      // 3. دالة بناء الأسئلة (تعديل لتشمل المحاضرة 4 وتدعم d4)
+      function buildExams() {
+        [1, 2, 3, 4].forEach((n) => {
+          // السطر اللي كان مسبب مشكلة (أضفنا d4)
+          let data = n === 1 ? d1 : n === 2 ? d2 : n === 3 ? d3 : d4;
+
+          const mcqBox = document.getElementById(`m${n}-mcq`);
+          if (mcqBox) {
+            mcqBox.innerHTML = `<div class="section-tag">اختيار من متعدد (${data.mcq.length} سؤال)</div>`;
+            data.mcq.forEach((it, i) => {
+              let opts = it.os
+                .map(
+                  (o, oi) =>
+                    `<label id="l${n}-m-${i}-${oi}"><input type="radio" name="q${n}-m-${i}" value="${oi}"> ${o}</label>`,
+                )
+                .join("");
+              mcqBox.innerHTML += `<div class="q-block"><span class="q-text">${it.q}</span><div class="options">${opts}</div></div>`;
+            });
+          }
+
+          const tfBox = document.getElementById(`m${n}-tf`);
+          if (tfBox) {
+            tfBox.innerHTML = `<div class="section-tag">صواب أم خطأ (${data.tf.length} سؤال)</div>`;
+            data.tf.forEach((it, i) => {
+              tfBox.innerHTML += `<div class="q-block"><span class="q-text">${it.q}</span><div class="options"><label id="l${n}-t-${i}-صح"><input type="radio" name="q${n}-t-${i}" value="صح"> صح</label><label id="l${n}-t-${i}-خطأ"><input type="radio" name="q${n}-t-${i}" value="خطأ"> خطأ</label></div></div>`;
+            });
+          }
+
+          const esBox = document.getElementById(`m${n}-essay`);
+          if (esBox) {
+            esBox.innerHTML = '<div class="section-tag">أسئلة مقالية</div>';
+            data.essay.forEach((it, i) => {
+              esBox.innerHTML += `<div class="q-block"><span class="q-text">${it.q}</span><textarea placeholder="اكتب إجابتك هنا..."></textarea><div class="model-answer"><b>الإجابة النموذجية:</b> ${it.a}</div></div>`;
+            });
+          }
+        });
+      }
+
+      // 4. دالة التصحيح (تعديل لتشمل d4)
+      function checkExam(n) {
+        let score = 0;
+        const data = n === 1 ? d1 : n === 2 ? d2 : n === 3 ? d3 : d4;
+        let totalQ = data.mcq.length + data.tf.length;
+
+        data.mcq.forEach((it, i) => {
+          const sel = document.querySelector(
+            `input[name="q${n}-m-${i}"]:checked`,
+          );
+          const corr = document.getElementById(`l${n}-m-${i}-${it.a}`);
+          if (sel) {
+            if (parseInt(sel.value) === it.a) {
+              score++;
+              sel.parentElement.classList.add("correct-bg");
+            } else {
+              sel.parentElement.classList.add("wrong-bg");
+              corr.classList.add("correct-bg");
+            }
+          } else {
+            if (corr) corr.classList.add("correct-bg");
+          }
+        });
+
+        data.tf.forEach((it, i) => {
+          const sel = document.querySelector(
+            `input[name="q${n}-t-${i}"]:checked`,
+          );
+          const corr = document.getElementById(`l${n}-t-${i}-${it.a}`);
+          if (sel) {
+            if (sel.value === it.a) {
+              score++;
+              sel.parentElement.classList.add("correct-bg");
+            } else {
+              sel.parentElement.classList.add("wrong-bg");
+              corr.classList.add("correct-bg");
+            }
+          } else {
+            if (corr) corr.classList.add("correct-bg");
+          }
+        });
+
+        const resBox = document.getElementById("res" + n);
+        resBox.style.display = "block";
+        resBox.innerHTML = `نتيجة الاختبار: ${score} من ${totalQ}`;
+        resBox.className =
+          "result-display " + (score >= totalQ / 2 ? "correct-bg" : "wrong-bg");
+        document
+          .querySelectorAll(`#lec${n}-page .model-answer`)
+          .forEach((el) => (el.style.display = "block"));
+        resBox.scrollIntoView({ behavior: "smooth" });
+      }
+
+      // تشغيل بناء الأسئلة فور تحميل الصفحة
+      buildExams();
+    </script>
+  </body>
+</html>
